@@ -1470,3 +1470,33 @@ body.dark-mode {
     }
 
 }
+.modal-overlay {
+    display: none;
+}
+
+.modal-overlay.active {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+}
+.modal-overlay.show {
+    display: flex !important;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.modal-overlay:not(.show) {
+    display: none !important;
+}
+#reportSummary .report-item span {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+}
