@@ -1,0 +1,950 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketFlow | Marketing Automation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i data-lucide="send"></i>
+            </div>
+            <span>MarketFlow</span>
+        </div>
+
+        <div class="workspace-label">WORKSPACE</div>
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-page="dashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-item" data-page="campaigns">
+                <i data-lucide="megaphone"></i>
+                <span>Campaigns</span>
+            </button>
+
+            <button class="nav-item" data-page="templates">
+                <i data-lucide="mail"></i>
+                <span>Email Templates</span>
+            </button>
+
+            <button class="nav-item" data-page="subscribers">
+                <i data-lucide="users"></i>
+                <span>Subscribers</span>
+            </button>
+
+            <button class="nav-item" data-page="analytics">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Analytics</span>
+            </button>
+
+            <button class="nav-item" data-page="workflows">
+                <i data-lucide="workflow"></i>
+                <span>Automation Workflows</span>
+            </button>
+
+            <button class="nav-item" data-page="landing">
+                <i data-lucide="panels-top-left"></i>
+                <span>Landing Pages</span>
+            </button>
+
+            <button class="nav-item" data-page="reports">
+                <i data-lucide="file-chart-column"></i>
+                <span>Reports</span>
+            </button>
+
+            <div class="workspace-label management-label">MANAGEMENT</div>
+
+            <button class="nav-item" data-page="users">
+                <i data-lucide="user-round-cog"></i>
+                <span>User Management</span>
+            </button>
+
+            <button class="nav-item" data-page="settings">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-card">
+                <div class="upgrade-icon">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <h4>Grow your business</h4>
+                <p>Make your marketing smarter with MarketFlow.</p>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">A</div>
+                <div>
+                    <strong>Admin User</strong>
+                    <small>Administrator</small>
+                </div>
+                <i data-lucide="more-horizontal"></i>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN AREA -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="menu-toggle" id="menuToggle">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <span>Workspace</span>
+                <i data-lucide="chevron-right"></i>
+                <strong id="pageTitle">Dashboard</strong>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search anything...">
+                    <span>Ctrl K</span>
+                </div>
+
+                <button class="icon-button" id="notificationBtn">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <button class="top-avatar" id="profileBtn">A</button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="content-area">
+
+
+            <!-- DASHBOARD -->
+            <section class="page active-page" id="dashboard">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">OVERVIEW</p>
+                        <h1>Dashboard</h1>
+                        <p class="subtitle">Welcome back! Here's what's happening with your marketing.</p>
+                    </div>
+
+                    <button class="primary-button" data-page="campaigns">
+                        <i data-lucide="plus"></i>
+                        Create Campaign
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Campaigns</span>
+                            <div class="stat-icon red-icon">
+                                <i data-lucide="send"></i>
+                            </div>
+                        </div>
+                        <h2 id="totalCampaigns">24</h2>
+                        <p class="stat-note">All campaigns</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Subscribers</span>
+                            <div class="stat-icon blue-icon">
+                                <i data-lucide="users"></i>
+                            </div>
+                        </div>
+                        <h2 id="totalSubscribers">12,480</h2>
+                        <p class="stat-note">Across all segments</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Average Open Rate</span>
+                            <div class="stat-icon green-icon">
+                                <i data-lucide="mail-open"></i>
+                            </div>
+                        </div>
+                        <h2>42.8%</h2>
+                        <p class="stat-note">Email engagement</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Click Rate</span>
+                            <div class="stat-icon orange-icon">
+                                <i data-lucide="mouse-pointer-click"></i>
+                            </div>
+                        </div>
+                        <h2>18.6%</h2>
+                        <p class="stat-note">Campaign performance</p>
+                    </div>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+                    <div class="panel performance-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Campaign Performance</h3>
+                                <p>Track your email marketing performance</p>
+                            </div>
+                            <select id="performanceFilter">
+                                <option value="7">Last 7 days</option>
+                                <option value="30">Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+
+
+                    <div class="panel status-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Campaign Status</h3>
+                                <p>Campaign distribution</p>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="panel recent-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Campaigns</h3>
+                            <p>Your latest marketing campaigns</p>
+                        </div>
+                        <button class="text-button" data-page="campaigns">View All</button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Campaign Name</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Open Rate</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentCampaignTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- CAMPAIGNS -->
+            <section class="page" id="campaigns">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">MARKETING</p>
+                        <h1>Campaign Management</h1>
+                        <p class="subtitle">Create, manage and monitor your marketing campaigns.</p>
+                    </div>
+
+                    <button class="primary-button" id="createCampaignBtn">
+                        <i data-lucide="plus"></i>
+                        New Campaign
+                    </button>
+                </div>
+
+                <div class="stats-grid compact-stats">
+                    <div class="stat-card">
+                        <span>Total Campaigns</span>
+                        <h2 id="campaignTotal">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Drafts</span>
+                        <h2 id="campaignDraft">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Scheduled</span>
+                        <h2 id="campaignScheduled">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Completed</span>
+                        <h2 id="campaignCompleted">0</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+
+                    <div class="table-toolbar">
+                        <div class="table-search">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="campaignSearch" placeholder="Search campaigns...">
+                        </div>
+
+                        <select id="campaignStatusFilter">
+                            <option value="All">All Statuses</option>
+                            <option value="Draft">Draft</option>
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Campaign</th>
+                                    <th>Audience</th>
+                                    <th>Status</th>
+                                    <th>Open Rate</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="campaignTable"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EMAIL TEMPLATES -->
+            <section class="page" id="templates">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">EMAIL MARKETING</p>
+                        <h1>Email Templates</h1>
+                        <p class="subtitle">Create and manage reusable email templates.</p>
+                    </div>
+
+                    <button class="primary-button" id="createTemplateBtn">
+                        <i data-lucide="plus"></i>
+                        Create Template
+                    </button>
+                </div>
+
+                <div class="template-grid" id="templateGrid"></div>
+
+            </section>
+
+
+            <!-- SUBSCRIBERS -->
+            <section class="page" id="subscribers">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">AUDIENCE MANAGEMENT</p>
+                        <h1>Subscribers</h1>
+                        <p class="subtitle">Manage your audience and organize subscriber segments.</p>
+                    </div>
+
+                    <div class="heading-actions">
+                        <button class="secondary-button" id="importSubscribersBtn">
+                            <i data-lucide="upload"></i> Import CSV
+                        </button>
+                        <button class="primary-button" id="addSubscriberBtn">
+                            <i data-lucide="plus"></i> Add Subscriber
+                        </button>
+                        <input type="file" id="subscriberFile" accept=".csv" hidden>
+                    </div>
+                </div>
+
+                <div class="stats-grid compact-stats">
+                    <div class="stat-card">
+                        <span>Total Subscribers</span>
+                        <h2 id="subscriberTotal">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Active</span>
+                        <h2 id="subscriberActive">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Inactive</span>
+                        <h2 id="subscriberInactive">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Segments</span>
+                        <h2 id="segmentTotal">0</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="table-toolbar">
+                        <div class="table-search">
+                            <i data-lucide="search"></i>
+                            <input type="text" id="subscriberSearch" placeholder="Search subscribers...">
+                        </div>
+
+                        <select id="subscriberSegmentFilter">
+                            <option value="All">All Segments</option>
+                            <option value="Customers">Customers</option>
+                            <option value="Leads">Leads</option>
+                            <option value="VIP">VIP</option>
+                        </select>
+
+                        <button class="secondary-button" id="exportSubscribersBtn">
+                            <i data-lucide="download"></i> Export CSV
+                        </button>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Segment</th>
+                                    <th>Status</th>
+                                    <th>Joined Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="subscriberTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS -->
+            <section class="page" id="analytics">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">PERFORMANCE INSIGHTS</p>
+                        <h1>Campaign Analytics</h1>
+                        <p class="subtitle">Understand engagement and measure campaign results.</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Open Rate</span>
+                        <h2>42.8%</h2>
+                        <p class="stat-note">Email opens</p>
+                    </div>
+                    <div class="stat-card">
+                        <span>Click Rate</span>
+                        <h2>18.6%</h2>
+                        <p class="stat-note">Link clicks</p>
+                    </div>
+                    <div class="stat-card">
+                        <span>Bounce Rate</span>
+                        <h2>2.4%</h2>
+                        <p class="stat-note">Delivery failures</p>
+                    </div>
+                    <div class="stat-card">
+                        <span>Conversions</span>
+                        <h2>1,248</h2>
+                        <p class="stat-note">Tracked conversions</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Engagement Overview</h3>
+                            <p>Campaign engagement comparison</p>
+                        </div>
+                    </div>
+                    <div class="chart-container large-chart">
+                        <canvas id="analyticsChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- WORKFLOWS -->
+            <section class="page" id="workflows">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">AUTOMATION</p>
+                        <h1>Automation Workflows</h1>
+                        <p class="subtitle">Build automated email journeys for your audience.</p>
+                    </div>
+
+                    <button class="primary-button" id="createWorkflowBtn">
+                        <i data-lucide="plus"></i> Create Workflow
+                    </button>
+                </div>
+
+                <div class="workflow-grid" id="workflowGrid"></div>
+
+            </section>
+
+
+            <!-- LANDING PAGES -->
+            <section class="page" id="landing">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">WEB CONTENT</p>
+                        <h1>Landing Pages</h1>
+                        <p class="subtitle">Create and manage campaign landing pages.</p>
+                    </div>
+
+                    <button class="primary-button" id="createLandingBtn">
+                        <i data-lucide="plus"></i> Create Page
+                    </button>
+                </div>
+
+                <div class="landing-grid" id="landingGrid"></div>
+
+            </section>
+
+
+            <!-- REPORTS -->
+            <section class="page" id="reports">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">DATA & INSIGHTS</p>
+                        <h1>Reports</h1>
+                        <p class="subtitle">Review marketing performance and campaign ROI.</p>
+                    </div>
+
+                    <button class="primary-button" id="exportReportBtn">
+                        <i data-lucide="download"></i> Export Report
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total Campaigns</span>
+                        <h2 id="reportCampaigns">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Total Subscribers</span>
+                        <h2 id="reportSubscribers">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Conversions</span>
+                        <h2>1,248</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>Estimated ROI</span>
+                        <h2>245%</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Marketing Summary</h3>
+                            <p>Overview of your marketing activities</p>
+                        </div>
+                    </div>
+                    <div id="reportSummary" class="report-summary"></div>
+                </div>
+
+            </section>
+
+
+            <!-- USER MANAGEMENT -->
+            <section class="page" id="users">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">ACCOUNT MANAGEMENT</p>
+                        <h1>User Management</h1>
+                        <p class="subtitle">Manage user accounts and profile information.</p>
+                    </div>
+
+                    <button class="primary-button" id="addUserBtn">
+                        <i data-lucide="plus"></i> Add User
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- SETTINGS -->
+            <section class="page" id="settings">
+
+                <div class="page-heading">
+                    <div>
+                        <p class="eyebrow">PREFERENCES</p>
+                        <h1>Settings</h1>
+                        <p class="subtitle">Manage your workspace preferences.</p>
+                    </div>
+                </div>
+
+                <div class="panel settings-panel">
+
+                    <div class="setting-row">
+                        <div>
+                            <h3>Dark Mode</h3>
+                            <p>Switch between light and dark appearance.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="darkModeToggle">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row">
+                        <div>
+                            <h3>Profile Information</h3>
+                            <p>Manage your administrator profile.</p>
+                        </div>
+                        <button class="secondary-button" id="editProfileBtn">Edit Profile</button>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- CAMPAIGN MODAL -->
+<div class="modal-overlay" id="campaignModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h2 id="campaignModalTitle">Create Campaign</h2>
+                <p>Enter your campaign details below.</p>
+            </div>
+            <button class="modal-close" data-close-modal>
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="campaignForm">
+            <input type="hidden" id="campaignId">
+
+            <label>Campaign Name</label>
+            <input type="text" id="campaignName" placeholder="Enter campaign name" required>
+
+            <label>Campaign Type</label>
+            <select id="campaignType" required>
+                <option value="Email Marketing">Email Marketing</option>
+                <option value="Promotional">Promotional</option>
+                <option value="Newsletter">Newsletter</option>
+                <option value="Product Launch">Product Launch</option>
+            </select>
+
+            <label>Target Audience</label>
+            <input type="text" id="campaignAudience" placeholder="e.g. All Subscribers" required>
+
+            <label>Status</label>
+            <select id="campaignStatus">
+                <option>Draft</option>
+                <option>Scheduled</option>
+                <option>In Progress</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+
+            <label>Schedule Date</label>
+            <input type="date" id="campaignDate">
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-close-modal>Cancel</button>
+                <button type="submit" class="primary-button">Save Campaign</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- TEMPLATE MODAL -->
+<div class="modal-overlay" id="templateModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h2>Create Email Template</h2>
+                <p>Design a reusable email template.</p>
+            </div>
+            <button class="modal-close" data-close-modal>
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="templateForm">
+
+            <label>Template Name</label>
+            <input type="text" id="templateName" placeholder="e.g. Welcome Email" required>
+
+            <label>Email Subject</label>
+            <input type="text" id="templateSubject" placeholder="Enter email subject" required>
+
+            <label>Email Content</label>
+            <textarea id="templateContent" rows="6" placeholder="Write your email content..." required></textarea>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-close-modal>Cancel</button>
+                <button type="submit" class="primary-button">Save Template</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- SUBSCRIBER MODAL -->
+<div class="modal-overlay" id="subscriberModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h2 id="subscriberModalTitle">Add Subscriber</h2>
+                <p>Enter subscriber information.</p>
+            </div>
+            <button class="modal-close" data-close-modal>
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="subscriberForm">
+            <input type="hidden" id="subscriberId">
+
+            <label>Full Name</label>
+            <input type="text" id="subscriberName" required>
+
+            <label>Email Address</label>
+            <input type="email" id="subscriberEmail" required>
+
+            <label>Segment</label>
+            <select id="subscriberSegment">
+                <option>Customers</option>
+                <option>Leads</option>
+                <option>VIP</option>
+            </select>
+
+            <label>Status</label>
+            <select id="subscriberStatus">
+                <option>Active</option>
+                <option>Inactive</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-close-modal>Cancel</button>
+                <button type="submit" class="primary-button">Save Subscriber</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- WORKFLOW MODAL -->
+<div class="modal-overlay" id="workflowModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h2>Create Workflow</h2>
+                <p>Set up an automated email journey.</p>
+            </div>
+            <button class="modal-close" data-close-modal>
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="workflowForm">
+            <label>Workflow Name</label>
+            <input type="text" id="workflowName" required>
+
+            <label>Workflow Type</label>
+            <select id="workflowType">
+                <option>Welcome Sequence</option>
+                <option>Lead Nurturing</option>
+                <option>Abandoned Cart</option>
+                <option>Customer Follow-up</option>
+            </select>
+
+            <label>Trigger</label>
+            <select id="workflowTrigger">
+                <option>New Subscriber</option>
+                <option>Form Submission</option>
+                <option>Purchase Completed</option>
+                <option>Cart Abandoned</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-close-modal>Cancel</button>
+                <button type="submit" class="primary-button">Save Workflow</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- LANDING PAGE MODAL -->
+<div class="modal-overlay" id="landingModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h2>Create Landing Page</h2>
+                <p>Add a page for your marketing campaign.</p>
+            </div>
+            <button class="modal-close" data-close-modal>
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="landingForm">
+            <label>Page Title</label>
+            <input type="text" id="landingName" required>
+
+            <label>Description</label>
+            <textarea id="landingDescription" rows="4" required></textarea>
+
+            <label>Campaign</label>
+            <input type="text" id="landingCampaign" placeholder="Associated campaign">
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-close-modal>Cancel</button>
+                <button type="submit" class="primary-button">Save Page</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- USER MODAL -->
+<div class="modal-overlay" id="userModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h2>Add User</h2>
+                <p>Enter user account details.</p>
+            </div>
+            <button class="modal-close" data-close-modal>
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="userForm">
+            <label>Full Name</label>
+            <input type="text" id="userName" required>
+
+            <label>Email</label>
+            <input type="email" id="userEmail" required>
+
+            <label>Role</label>
+            <select id="userRole">
+                <option>Administrator</option>
+                <option>Editor</option>
+                <option>Marketing Manager</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-close-modal>Cancel</button>
+                <button type="submit" class="primary-button">Save User</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal">
+    <div class="modal">
+        <div class="modal-heading">
+            <div>
+                <h2>Edit Profile</h2>
+                <p>Update administrator information.</p>
+            </div>
+            <button class="modal-close" data-close-modal>
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+
+        <form id="profileForm">
+            <label>Name</label>
+            <input type="text" id="profileName" value="Admin User" required>
+
+            <label>Email</label>
+            <input type="email" id="profileEmail" value="admin@marketflow.com" required>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-button" data-close-modal>Cancel</button>
+                <button type="submit" class="primary-button">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- NOTIFICATION PANEL -->
+<div class="notification-panel" id="notificationPanel">
+    <div class="panel-heading">
+        <h3>Notifications</h3>
+        <button id="markReadBtn" class="text-button">Mark all read</button>
+    </div>
+    <div id="notificationList"></div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
