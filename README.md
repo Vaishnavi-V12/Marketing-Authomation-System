@@ -84,9 +84,9 @@ The application aims to make campaign management easier through an organized and
 
 ## 8. Project Links
 
-**GitHub Repository:** [Add GitHub URL]
+**GitHub Repository:** https://github.com/Vaishnavi-V12/Marketing-Automation-System
 
-**Live Website:** [Add Live Website URL]
+**Live Website:**  https://marketing-authomation-system.netlify.app/
 
 **YouTube Demonstration:** [Add YouTube URL]
 
